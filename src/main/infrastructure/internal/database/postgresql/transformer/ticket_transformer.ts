@@ -1,7 +1,7 @@
 // Aqui irei converter o TicketModel para Ticket e vice-versa
 
-import { Ticket } from '../../../../../domain/entity/ticket';
-import { TicketModel } from '../model/ticket_model';
+import { Ticket } from "../../../../../domain/entity/ticket";
+import { TicketModel } from "../model/ticket_model";
 
 class TicketTransformer {
   static toEntity(model: TicketModel): Ticket {
@@ -10,7 +10,7 @@ class TicketTransformer {
       model.sessionId,
       model.customerId,
       model.seatNumber,
-      model.purchasedAt
+      model.purchasedAt,
     );
   }
 
@@ -20,7 +20,7 @@ class TicketTransformer {
       entity.customerId,
       entity.sessionId,
       entity.seatNumber,
-      entity.purchasedAt
+      entity.purchasedAt,
     );
   }
 }

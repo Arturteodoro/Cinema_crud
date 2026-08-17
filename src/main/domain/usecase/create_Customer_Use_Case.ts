@@ -1,30 +1,71 @@
-import { CreateCustomerUseCaseCommon } from "./common/create_customer_use_case_common";
+import { randomUUID } from "crypto";
 import { Customer } from "../entity/customer";
-import { CreateCustomerUseCaseRequest, CreateCustomerUseCaseResponse } from "./UCIO/createCustomer";
+import {
+  CreateCustomerUseCaseRequest,
+  CreateCustomerUseCaseResponse,
+} from "./UCIO/createCustomer";
+import {
+  CreateCustomerUseCaseRepositoryInterface,
+  GetCustomerByEmailUseCaseRepositoryInterface,
+} from "./repository/customerRepositoryInterface";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 class CreateCustomerUseCase {
   constructor(
-    private common: CreateCustomerUseCaseCommon
+    private readonly createCustomerRepository: CreateCustomerUseCaseRepositoryInterface,
+    private readonly getCustomerByEmailRepository: GetCustomerByEmailUseCaseRepositoryInterface,
   ) {}
 
   async execute(
-    request: CreateCustomerUseCaseRequest
+    request: CreateCustomerUseCaseRequest,
   ): Promise<CreateCustomerUseCaseResponse> {
     try {
-      const errorMessage = await this.common.validate(request);
-
-      if (errorMessage) {
-        return new CreateCustomerUseCaseResponse(undefined, errorMessage);
+      // 1. Validação dos dados de entrada (input validation)
+      if (!request.name || request.name.trim().length === 0) {
+        return new CreateCustomerUseCaseResponse(
+          undefined,
+          "O nome do cliente é obrigatório",
+        );
       }
 
-      const customer = new Customer(
-        this.common.generateUuid(),
-        request.name,
-        request.email
-      ); 
+      if (!request.email || request.email.trim().length === 0) {
+        return new CreateCustomerUseCaseResponse(
+          undefined,
+          "O e-mail do cliente é obrigatório",
+        );
+      }
 
+      if (!EMAIL_REGEX.test(request.email)) {
+        return new CreateCustomerUseCaseResponse(
+          undefined,
+          "O e-mail informado é inválido",
+        );
+      }
+
+      // 2. Regra de negócio: verificar duplicidade de e-mail no domínio
+      const existingCustomer =
+        await this.getCustomerByEmailRepository.getCustomerByEmail(
+          request.email.trim(),
+        );
+
+      if (existingCustomer) {
+        return new CreateCustomerUseCaseResponse(
+          undefined,
+          "Já existe um cliente cadastrado com este e-mail",
+        );
+      }
+
+      // 3. Criação da entidade de domínio
+      const customer = new Customer(
+        randomUUID(),
+        request.name.trim(),
+        request.email.trim(),
+      );
+
+      // 4. Persistência através do repositório
       const savedCustomer =
-        await this.common.createCustomer(customer);
+        await this.createCustomerRepository.createCustomer(customer);
 
       return new CreateCustomerUseCaseResponse(savedCustomer);
     } catch (error) {
@@ -32,7 +73,7 @@ class CreateCustomerUseCase {
 
       return new CreateCustomerUseCaseResponse(
         undefined,
-        "Erro interno do servidor"
+        "Erro interno do servidor",
       );
     }
   }

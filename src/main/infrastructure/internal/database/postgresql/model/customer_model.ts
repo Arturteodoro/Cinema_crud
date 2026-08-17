@@ -3,17 +3,26 @@ import { Entity, Column, CreateDateColumn, PrimaryColumn } from "typeorm";
 // Não rodamos migrations, não gerenciamos o banco, apenas utilizamos para mapear os dados do banco para a nossa aplicação.
 @Entity("customers")
 class CustomerModel {
-
-  @PrimaryColumn("uuid", {name: "id"})
+  @PrimaryColumn("uuid", { name: "id" })
   id!: string;
 
-  @Column({name: "name", type: "varchar", length: 255, nullable: false})
+  @Column({ name: "name", type: "varchar", length: 255, nullable: false })
   name!: string;
 
-  @Column({name: "email", type: "varchar", length: 255, nullable: false, unique: true})
+  @Column({
+    name: "email",
+    type: "varchar",
+    length: 255,
+    nullable: false,
+    unique: true,
+  })
   email!: string;
 
-  @CreateDateColumn({name: "created_at", type: "timestamp", default: () => "CURRENT_TIMESTAMP"})
+  @CreateDateColumn({
+    name: "created_at",
+    type: "timestamp",
+    default: () => "CURRENT_TIMESTAMP",
+  })
   createdAt!: Date;
 
   constructor(id: string, name: string, email: string, createdAt: Date) {
@@ -22,7 +31,6 @@ class CustomerModel {
     this.email = email;
     this.createdAt = createdAt;
   }
-
 }
 
-export { CustomerModel }; 
+export { CustomerModel };

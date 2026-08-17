@@ -1,4 +1,4 @@
-import { Customer } from '../../entity/customer';
+import { Customer } from "../../entity/customer";
 
 interface CreateCustomerUseCaseRepositoryInterface {
   createCustomer(customer: Customer): Promise<Customer>;
@@ -10,5 +10,5 @@ interface GetCustomerByEmailUseCaseRepositoryInterface {
 
 export {
   CreateCustomerUseCaseRepositoryInterface,
-  GetCustomerByEmailUseCaseRepositoryInterface
+  GetCustomerByEmailUseCaseRepositoryInterface,
 };

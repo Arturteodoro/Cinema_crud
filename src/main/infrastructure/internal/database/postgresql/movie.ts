@@ -1,10 +1,10 @@
 // Aqui fica o acesso real ao banco (TypeORM) para Movie.
 // O provider so importa essas funcoes, sem saber que por baixo tem TypeORM/Postgres.
 
-import { Movie } from '../../../../domain/entity/movie';
-import { AppDataSource } from './config/postgres_data_source';
-import { MovieModel } from './model/movie_model';
-import { MovieTransformer } from './transformer/movie_transformer';
+import { Movie } from "../../../../domain/entity/movie";
+import { AppDataSource } from "./config/postgres_data_source";
+import { MovieModel } from "./model/movie_model";
+import { MovieTransformer } from "./transformer/movie_transformer";
 
 async function createMovie(movie: Movie): Promise<Movie> {
   const repo = AppDataSource.getRepository(MovieModel);

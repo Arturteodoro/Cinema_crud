@@ -2,14 +2,13 @@ import { Entity, Column, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity("rooms")
 class RoomModel {
-
-  @PrimaryGeneratedColumn("uuid", {name: "id"})
+  @PrimaryGeneratedColumn("uuid", { name: "id" })
   id!: string;
 
-  @Column({name: "name", type: "varchar", length: 255, nullable: false})
+  @Column({ name: "name", type: "varchar", length: 255, nullable: false })
   name!: string;
 
-  @Column({name: "capacity", type: "integer", nullable: false})
+  @Column({ name: "capacity", type: "integer", nullable: false })
   capacity!: number;
 
   constructor(id: string, name: string, capacity: number) {
@@ -17,7 +16,6 @@ class RoomModel {
     this.name = name;
     this.capacity = capacity;
   }
-
 }
 
 export { RoomModel };

@@ -1,4 +1,4 @@
-import { Session } from '../../entity/session';
+import { Session } from "../../entity/session";
 
 interface CreateSessionUseCaseRepositoryInterface {
   createSession(session: Session): Promise<Session>;
@@ -15,5 +15,5 @@ interface UpdateSeatsAvailableUseCaseRepositoryInterface {
 export {
   CreateSessionUseCaseRepositoryInterface,
   GetSessionUseCaseRepositoryInterface,
-  UpdateSeatsAvailableUseCaseRepositoryInterface
+  UpdateSeatsAvailableUseCaseRepositoryInterface,
 };

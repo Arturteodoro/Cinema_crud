@@ -1,4 +1,4 @@
-import { Room } from '../../entity/room';
+import { Room } from "../../entity/room";
 
 interface CreateRoomUseCaseRepositoryInterface {
   createRoom(room: Room): Promise<Room>;
@@ -10,5 +10,5 @@ interface GetRoomUseCaseRepositoryInterface {
 
 export {
   CreateRoomUseCaseRepositoryInterface,
-  GetRoomUseCaseRepositoryInterface
+  GetRoomUseCaseRepositoryInterface,
 };

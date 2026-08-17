@@ -1,4 +1,4 @@
-import { Ticket } from '../../entity/ticket';
+import { Ticket } from "../../entity/ticket";
 
 interface CreateTicketUseCaseRepositoryInterface {
   createTicket(ticket: Ticket): Promise<Ticket>;
@@ -15,5 +15,5 @@ interface IsSeatTakenUseCaseRepositoryInterface {
 export {
   CreateTicketUseCaseRepositoryInterface,
   GetTicketsUseCaseRepositoryInterface,
-  IsSeatTakenUseCaseRepositoryInterface
+  IsSeatTakenUseCaseRepositoryInterface,
 };

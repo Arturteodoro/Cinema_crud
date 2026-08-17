@@ -1,16 +1,16 @@
-import { Room } from '../../entity/room';
+import { Room } from "../../entity/room";
 
 class CreateRoomUseCaseRequest {
   constructor(
     public name: string,
-    public capacity: number
+    public capacity: number,
   ) {}
 }
 
 class CreateRoomUseCaseResponse {
   constructor(
     public room?: Room,
-    public error?: string
+    public error?: string,
   ) {}
 }
 
