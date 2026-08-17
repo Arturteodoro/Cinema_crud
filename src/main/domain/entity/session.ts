@@ -5,7 +5,7 @@ class Session {
     public roomId: string,
     public startTime: Date,
     public price: number,
-    public seatsAvailable: number
+    public seatsAvailable: number,
   ) {}
 }
 

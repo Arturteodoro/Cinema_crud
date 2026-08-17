@@ -1,4 +1,4 @@
-import { Movie } from '../../entity/movie';
+import { Movie } from "../../entity/movie";
 
 interface CreateMovieUseCaseRepositoryInterface {
   createMovie(movie: Movie): Promise<Movie>;
@@ -10,5 +10,5 @@ interface GetMovieUseCaseRepositoryInterface {
 
 export {
   CreateMovieUseCaseRepositoryInterface,
-  GetMovieUseCaseRepositoryInterface
+  GetMovieUseCaseRepositoryInterface,
 };

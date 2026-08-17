@@ -4,7 +4,7 @@ class Ticket {
     public sessionId: string,
     public customerId: string,
     public seatNumber: string,
-    public purchasedAt: Date = new Date()
+    public purchasedAt: Date = new Date(),
   ) {}
 }
 

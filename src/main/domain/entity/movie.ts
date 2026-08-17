@@ -1,4 +1,3 @@
-
 class Movie {
   constructor(
     public readonly id: string,
@@ -6,8 +5,8 @@ class Movie {
     public durationMinutes: number,
     public genre: string,
     public ageRating: string,
-    public createdAt: Date = new Date()
+    public createdAt: Date = new Date(),
   ) {}
 }
 
-export { Movie }
+export { Movie };

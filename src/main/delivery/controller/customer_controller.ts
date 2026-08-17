@@ -1,42 +1,47 @@
 import { Request, Response } from "express";
 import { CreateCustomerUseCase } from "../../domain/usecase/create_Customer_Use_Case";
 import { CreateCustomerUseCaseRequest } from "../../domain/usecase/UCIO/createCustomer";
-import { CreateCustomerUseCaseCommonImpl } from "../../infrastructure/provider/common/create_customer_use_case_common";
+import {
+  CreateCustomerUseCaseRepository,
+  GetCustomerByEmailUseCaseRepository,
+} from "../../infrastructure/provider/repository/customer_repository";
 
 class CustomerController {
+  async create(req: Request, res: Response) {
+    try {
+      const createCustomerRepository = new CreateCustomerUseCaseRepository();
+      const getCustomerByEmailRepository =
+        new GetCustomerByEmailUseCaseRepository();
 
-    async create(req: Request, res: Response) {
+      const createCustomerUseCase = new CreateCustomerUseCase(
+        createCustomerRepository,
+        getCustomerByEmailRepository,
+      );
 
-        try {
+      const request = new CreateCustomerUseCaseRequest(
+        req.body.name,
+        req.body.email,
+      );
 
-            const common = new CreateCustomerUseCaseCommonImpl();
-            const createCustomerUseCase = new CreateCustomerUseCase(common);
+      const response = await createCustomerUseCase.execute(request);
 
-            const request = new CreateCustomerUseCaseRequest(req.body.name, req.body.email);
+      if (response.error) {
+        return res.status(400).json({
+          error: response.error,
+        });
+      }
 
-            const response = await createCustomerUseCase.execute(request);
+      return res.status(201).json({
+        customer: response.customer,
+      });
+    } catch (error) {
+      console.error(error);
 
-            if (response.error) {
-                return res.status(400).json({
-                    error: response.error
-                });
-            }
-
-            return res.status(201).json({
-                customer: response.customer
-            });
-
-        } catch (error) {
-
-            console.error(error);
-
-            return res.status(500).json({
-                error: "Erro interno do servidor."
-            });
-
-        }
+      return res.status(500).json({
+        error: "Erro interno do servidor.",
+      });
     }
-
+  }
 }
 
 export { CustomerController };

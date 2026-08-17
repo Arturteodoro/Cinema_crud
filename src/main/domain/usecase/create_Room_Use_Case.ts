@@ -1,32 +1,51 @@
-import { CreateRoomUseCaseCommon } from "./common/create_room_use_case_common";
+import { randomUUID } from "crypto";
 import { Room } from "../entity/room";
 import {
   CreateRoomUseCaseRequest,
   CreateRoomUseCaseResponse,
 } from "./UCIO/createRoom";
+import { CreateRoomUseCaseRepositoryInterface } from "./repository/roomRepositoryInterface";
 
 class CreateRoomUseCase {
   constructor(
-    private common: CreateRoomUseCaseCommon
+    private readonly createRoomRepository: CreateRoomUseCaseRepositoryInterface,
   ) {}
 
   async execute(
-    request: CreateRoomUseCaseRequest
+    request: CreateRoomUseCaseRequest,
   ): Promise<CreateRoomUseCaseResponse> {
     try {
-      const errorMessage = this.common.validate(request);
-
-      if (errorMessage) {
-        return new CreateRoomUseCaseResponse(undefined, errorMessage);
+      // 1. Validação dos dados de entrada
+      if (!request.name || request.name.trim().length === 0) {
+        return new CreateRoomUseCaseResponse(
+          undefined,
+          "O nome da sala é obrigatório",
+        );
       }
 
+      if (!request.capacity || request.capacity <= 0) {
+        return new CreateRoomUseCaseResponse(
+          undefined,
+          "A capacidade da sala deve ser maior que zero",
+        );
+      }
+
+      if (request.capacity > 500) {
+        return new CreateRoomUseCaseResponse(
+          undefined,
+          "A capacidade da sala parece inválida (máximo 500 lugares)",
+        );
+      }
+
+      // 2. Instanciação da Entidade de Domínio
       const room = new Room(
-        this.common.generateUuid(),
-        request.name,
-        request.capacity
+        randomUUID(),
+        request.name.trim(),
+        request.capacity,
       );
 
-      const savedRoom = await this.common.createRoom(room);
+      // 3. Persistência
+      const savedRoom = await this.createRoomRepository.createRoom(room);
 
       return new CreateRoomUseCaseResponse(savedRoom);
     } catch (error) {
@@ -34,7 +53,7 @@ class CreateRoomUseCase {
 
       return new CreateRoomUseCaseResponse(
         undefined,
-        "Erro interno do servidor"
+        "Erro interno do servidor",
       );
     }
   }

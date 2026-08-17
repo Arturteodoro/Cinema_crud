@@ -1,51 +1,49 @@
 import { Request, Response } from "express";
 import { CreateSessionUseCase } from "../../domain/usecase/create_Session_Use_Case";
 import { CreateSessionUseCaseRequest } from "../../domain/usecase/UCIO/createSession";
-import { CreateSessionUseCaseCommonImpl }
-    from "../../infrastructure/provider/common/create_session_use_case_common";
+import { CreateSessionUseCaseRepository } from "../../infrastructure/provider/repository/session_repository";
+import { GetMovieUseCaseRepository } from "../../infrastructure/provider/repository/movie_repository";
+import { GetRoomUseCaseRepository } from "../../infrastructure/provider/repository/room_repository";
 
 class SessionController {
+  async create(req: Request, res: Response) {
+    try {
+      const createSessionRepository = new CreateSessionUseCaseRepository();
+      const getMovieRepository = new GetMovieUseCaseRepository();
+      const getRoomRepository = new GetRoomUseCaseRepository();
 
-    async create(req: Request, res: Response) {
+      const createSessionUseCase = new CreateSessionUseCase(
+        createSessionRepository,
+        getMovieRepository,
+        getRoomRepository,
+      );
 
-        try {
+      const request = new CreateSessionUseCaseRequest(
+        req.body.movieId,
+        req.body.roomId,
+        new Date(req.body.startTime),
+        req.body.price,
+      );
 
-            const common = new CreateSessionUseCaseCommonImpl();
-            const createSessionUseCase = new CreateSessionUseCase(common);
+      const response = await createSessionUseCase.execute(request);
 
-            const request =
-                new CreateSessionUseCaseRequest(
-                    req.body.movieId,
-                    req.body.roomId,
-                    new Date(req.body.startTime),
-                    req.body.price
-                );
+      if (response.error) {
+        return res.status(400).json({
+          error: response.error,
+        });
+      }
 
-            const response =
-                await createSessionUseCase.execute(request);
+      return res.status(201).json({
+        session: response.session,
+      });
+    } catch (error) {
+      console.error(error);
 
-            if (response.error) {
-                return res.status(400).json({
-                    error: response.error
-                });
-            }
-
-            return res.status(201).json({
-                session: response.session
-            });
-
-        } catch (error) {
-
-            console.error(error);
-
-            return res.status(500).json({
-                error: "Erro interno do servidor."
-            });
-
-        }
-
+      return res.status(500).json({
+        error: "Erro interno do servidor.",
+      });
     }
-
+  }
 }
 
 export { SessionController };

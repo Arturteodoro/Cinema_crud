@@ -7,4 +7,4 @@ const customerController = new CustomerController();
 
 customerRouter.post("/", customerController.create.bind(customerController));
 
-export { customerRouter }; 
+export { customerRouter };

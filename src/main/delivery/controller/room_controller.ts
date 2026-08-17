@@ -1,47 +1,38 @@
 import { Request, Response } from "express";
 import { CreateRoomUseCase } from "../../domain/usecase/create_Room_Use_Case";
 import { CreateRoomUseCaseRequest } from "../../domain/usecase/UCIO/createRoom";
-import { CreateRoomUseCaseCommonImpl } from "../../infrastructure/provider/common/create_room_use_case_common";
+import { CreateRoomUseCaseRepository } from "../../infrastructure/provider/repository/room_repository";
 
 class RoomController {
+  async create(req: Request, res: Response) {
+    try {
+      const createRoomRepository = new CreateRoomUseCaseRepository();
+      const createRoomUseCase = new CreateRoomUseCase(createRoomRepository);
 
-    async create(req: Request, res: Response) {
+      const request = new CreateRoomUseCaseRequest(
+        req.body.name,
+        req.body.capacity,
+      );
 
-        try {
+      const response = await createRoomUseCase.execute(request);
 
-            const common = new CreateRoomUseCaseCommonImpl();
-            const createRoomUseCase = new CreateRoomUseCase(common);
+      if (response.error) {
+        return res.status(400).json({
+          error: response.error,
+        });
+      }
 
-            const request =
-                new CreateRoomUseCaseRequest(
-                    req.body.name,
-                    req.body.capacity
-                );
+      return res.status(201).json({
+        room: response.room,
+      });
+    } catch (error) {
+      console.error(error);
 
-            const response =
-                await createRoomUseCase.execute(request);
-
-            if (response.error) {
-                return res.status(400).json({
-                    error: response.error
-                });
-            }
-
-            return res.status(201).json({
-                room: response.room
-            });
-
-        } catch (error) {
-
-            console.error(error);
-
-            return res.status(500).json({
-                error: "Erro interno do servidor."
-            });
-
-        }
+      return res.status(500).json({
+        error: "Erro interno do servidor.",
+      });
     }
-
+  }
 }
 
 export { RoomController };

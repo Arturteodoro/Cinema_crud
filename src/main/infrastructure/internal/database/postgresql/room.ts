@@ -1,10 +1,10 @@
 // Aqui fica o acesso real ao banco (TypeORM) para Room.
 // O provider so importa essas funcoes, sem saber que por baixo tem TypeORM/Postgres.
 
-import { Room } from '../../../../domain/entity/room';
-import { AppDataSource } from './config/postgres_data_source';
-import { RoomModel } from './model/room_model';
-import { RoomTransformer } from './transformer/room_transformer';
+import { Room } from "../../../../domain/entity/room";
+import { AppDataSource } from "./config/postgres_data_source";
+import { RoomModel } from "./model/room_model";
+import { RoomTransformer } from "./transformer/room_transformer";
 
 async function createRoom(room: Room): Promise<Room> {
   const repo = AppDataSource.getRepository(RoomModel);

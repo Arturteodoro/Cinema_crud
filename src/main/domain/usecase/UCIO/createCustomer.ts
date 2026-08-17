@@ -1,9 +1,9 @@
-import { Customer } from '../../entity/customer';
+import { Customer } from "../../entity/customer";
 
 class CreateCustomerUseCaseRequest {
   constructor(
     public name: string,
-    public email: string
+    public email: string,
   ) {}
 }
 // trocar as interrogaçõoes -> customer || null. esse opicional não dá erro, ele fica falntndo passar algum dado que pode quebrar  o código.
@@ -11,7 +11,7 @@ class CreateCustomerUseCaseRequest {
 class CreateCustomerUseCaseResponse {
   constructor(
     public customer?: Customer,
-    public error?: string 
+    public error?: string,
   ) {}
 }
 
